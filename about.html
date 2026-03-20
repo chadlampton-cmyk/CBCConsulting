@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About - CBC Consulting Solutions</title>
+  <meta name="description" content="Learn about CBC Consulting Solutions, leadership experience, and selected engagement outcomes." />
+  <meta property="og:title" content="About - CBC Consulting Solutions" />
+  <meta property="og:description" content="Leadership profile and engagement outcomes for automation-first IaC, CI/CD, Azure, Windows, and security consulting." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="cbc-logo.png" />
+  <meta property="og:url" content="https://cbcconsultingsolutions.com/about.html" />
+  <link rel="canonical" href="https://cbcconsultingsolutions.com/about.html" />
+  <meta name="theme-color" content="#ffd54d" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), payment=(), usb=()" />
+
+  <link rel="icon" type="image/png" href="cbc-logo.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="cbc-logo.png" sizes="180x180" />
+  <link rel="shortcut icon" href="cbc-logo.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "CBC Consulting Solutions",
+    "url": "https://cbcconsultingsolutions.com/about.html",
+    "logo": "https://cbcconsultingsolutions.com/cbc-logo.png",
+    "image": "https://cbcconsultingsolutions.com/cbc-logo.png",
+    "description": "Automation-first IaC, CI/CD, Azure, Windows, and security consulting.",
+    "email": "Services@cbcconsultingsolutions.com",
+    "telephone": "+1-262-977-5474",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mount Pleasant",
+      "addressRegion": "WI",
+      "addressCountry": "US"
+    },
+    "areaServed": "US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --yellow:#ffd54d;
+      --storm:#3a506b;
+      --storm-100:#e3e7ed;
+      --yellow-100:#fff1bf;
+      --ink:#000;
+      --muted:#333;
+      --pill-shadow:0 6px 14px rgba(0,0,0,.18);
+      --pill-pad-y:6px;
+      --pill-pad-x:14px;
+      --section-pill-pad-y:4px;
+      --section-pill-pad-x:12px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;padding:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    body{display:flex;flex-direction:column}
+    a{color:inherit;text-decoration-color:var(--storm);text-underline-offset:3px}
+    .container{max-width:1120px;margin:0 auto;padding:0 20px}
+
+    .skip-link{position:absolute;left:12px;top:-48px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;font-weight:700;z-index:100}
+    .skip-link:focus{top:12px}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--storm);outline-offset:2px}
+
+    header.site{position:sticky;top:0;z-index:50;background:#111;color:#fff;border-bottom:1px solid #222;padding-top:env(safe-area-inset-top)}
+    header.site .container{max-width:none;margin:0;padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+    .nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0;justify-self:start}
+    .brand img.logo{width:44px;height:44px;border-radius:50%;display:block}
+    .brand-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .brand h1{font-size:18px;line-height:1;margin:0;font-weight:800;color:#fff;white-space:nowrap}
+    .brand small{display:block;font-weight:600;color:#d1d1d1;margin:0;white-space:nowrap;font-style:italic}
+    .brand .leaves{height:40px;width:auto;margin-left:8px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));}
+    .nav-center{display:flex;gap:12px;justify-content:flex-end;justify-self:end;flex-wrap:wrap}
+    .nav-link{
+      color:#e7ecf3;
+      text-decoration:none;
+      font-weight:700;
+      padding:4px 2px;
+      border-bottom:2px solid transparent;
+      transition:color .18s ease,border-color .18s ease;
+    }
+    .nav-link:hover{color:var(--yellow)}
+    .nav-link[aria-current="page"]{color:var(--yellow);border-color:var(--yellow)}
+
+    .btn{
+      display:inline-block;padding:var(--pill-pad-y) var(--pill-pad-x);
+      border-radius:999px;border:none;font-weight:800;text-decoration:none;
+      background:var(--yellow);color:#000;box-shadow:var(--pill-shadow);
+      transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s cubic-bezier(.2,.8,.2,1);
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 0 18px 6px rgba(255,213,77,.55),var(--pill-shadow)}
+
+    .hamburger{display:none;width:40px;height:40px;border:none;border-radius:10px;background:#222;color:#fff;cursor:pointer}
+    .hamburger span{display:block;width:22px;height:2px;background:#fff;margin:5px auto;border-radius:2px}
+    .mobile-menu{position:fixed;top:0;right:-280px;width:260px;height:100vh;background:#111;color:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.25);padding:24px;display:flex;flex-direction:column;gap:12px;transition:right .25s ease;z-index:60}
+    .mobile-menu.show{right:0}
+    .mobile-menu a{background:var(--yellow);color:#000;padding:var(--pill-pad-y) var(--pill-pad-x);border-radius:999px;font-weight:800;text-decoration:none}
+    .mobile-menu .hamburger{display:block;align-self:flex-end;margin-bottom:12px;background:#222}
+
+    .divider{background:var(--storm);height:44px;min-height:44px;flex-shrink:0;width:100%}
+
+    main{flex:1}
+    section{padding:56px 0}
+    section.alt{background:var(--storm-100)}
+    section.alt2{background:var(--yellow-100)}
+
+    .hero-box{background:var(--yellow-100);padding:24px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    .hero-box h2{margin:0 0 8px;font-size:34px;line-height:1.1}
+    .hero-box p{margin:0;color:var(--muted);max-width:80ch;line-height:1.7}
+    .trust-strip{
+      background:linear-gradient(145deg, #3a506b 0%, #32465e 100%);
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.2);
+      box-shadow:0 10px 24px rgba(0,0,0,.12);
+      padding:14px 16px;
+      margin-top:16px;
+    }
+    .trust-list{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+    }
+    .trust-pill{
+      background:var(--yellow);
+      border:1px solid #e6bf43;
+      border-radius:999px;
+      padding:6px 12px;
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      color:#1b2634;
+    }
+
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:12px}
+    .about-box{background:var(--storm);padding:24px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
+    .about-box, .about-box h2, .about-box p, .about-box li, .about-box a{color:#fff}
+    .about-photo{display:flex;flex-direction:column;align-items:center;gap:8px}
+    .about-headshot{
+      width:100%;max-width:250px;aspect-ratio:1/1;border:none;border-radius:14px;position:relative;
+      background:url('HEADSHOT.JPG') center/cover no-repeat;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 90%);
+              mask-image: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 90%);
+      filter:drop-shadow(0 10px 24px rgba(0,0,0,.2));
+    }
+    .about-headshot::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%, rgba(255,255,255,0) 55%, rgba(255,255,255,.85) 92%);mix-blend-mode:lighten;pointer-events:none}
+    .about-caption{font-weight:700;color:#fff}
+    .about-heading{
+      margin:0 0 6px;
+      font-size:20px;
+      line-height:1.2;
+      font-weight:700;
+      color:var(--yellow);
+    }
+    .about-years{
+      margin:0 0 12px;
+      font-size:14px;
+      font-weight:600;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      color:var(--yellow);
+    }
+    .about-box .about-years{color:var(--yellow)}
+    .eng-title{
+      margin:0 0 10px;
+      font-size:19px;
+      line-height:1.25;
+      font-weight:700;
+      color:var(--yellow);
+    }
+    .eng-col{
+      margin-top:4px;
+    }
+    .eng-col ul{
+      margin-top:10px;
+    }
+    .about-intro{padding-bottom:14px}
+    .about-main{padding-top:10px}
+
+    .eng-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+
+    footer{background:#111;color:#fff}
+    footer a{color:#fff}
+    .footer-wrap{padding:28px 0}
+    .footer-brand{display:flex;align-items:center;gap:10px}
+    .footer-brand img{width:32px;height:32px}
+    .footer-grid{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+    .legal-links{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);text-align:center;font-size:13px;color:#d7d7d7}
+    .legal-links a{color:#ffd54d;text-decoration:none;font-weight:700}
+    .legal-links a:hover{text-decoration:underline}
+    .reveal-block{
+      opacity:0;
+      transform:translateY(12px);
+      transition:opacity .45s ease, transform .45s ease;
+    }
+    .reveal-block.on{
+      opacity:1;
+      transform:none;
+    }
+    .list-tight-top{margin-top:10px}
+    .section-title-emphasis{margin-top:30px;color:var(--yellow)}
+    .about-cta{text-align:center;margin-top:16px}
+    .about-cta .btn{color:#000 !important}
+    .btn-gap-right{margin-right:8px}
+    .footer-right{text-align:right}
+    .footer-copy{
+      margin-top:14px;
+      color:#ddd;
+      text-align:center;
+      font-size:14px;
+    }
+    .footer-copy-mascot{
+      width:28px;
+      height:auto;
+      vertical-align:middle;
+      margin-left:6px;
+    }
+
+    @media (max-width:980px){
+      .about-grid,.eng-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:900px){
+      .nav-center{display:none}
+      .hamburger{display:block;justify-self:end}
+      .brand img.logo{width:36px;height:36px}
+      .brand .leaves{height:40px;width:auto;margin-left:8px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));}
+      .brand h1{font-size:16px}
+      .brand small{font-size:12px}
+      section{padding:40px 0}
+      .footer-grid{grid-template-columns:1fr}
+      .footer-brand{justify-content:center;text-align:center;flex-direction:column}
+    }
+    @media (max-width:900px){.brand .leaves{height:34px;margin-left:6px}}
+  </style>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site">
+    <div class="container nav">
+      <div class="brand">
+        <a href="home.html" aria-label="Go to home page"><img src="cbc-logo.png" alt="CBC Consulting Solutions logo" class="logo" /></a>
+        <div class="brand-text">
+          <h1>CBC Consulting Solutions</h1>
+          <small>Automation, IaC, and Security</small>
+        </div>
+        <img src="leaves.png" alt="" class="leaves" aria-hidden="true" />
+      </div>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link" aria-current="page">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <button class="hamburger" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <aside id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <button id="drawerToggle" class="hamburger" type="button" aria-label="Close menu"><span></span><span></span><span></span></button>
+    <a href="home.html">Home</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="contact.html">Contact</a>
+  </aside>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <section class="alt about-intro reveal-block">
+      <div class="container">
+        <div class="hero-box">
+          <h2>About CBC Consulting Solutions</h2>
+          <p>We combine deep Windows/Azure engineering with automation-first delivery and security built into every phase. From CI/CD pipelines and IaC to DR runbooks, we deliver practical outcomes your team can run with immediately.</p>
+        </div>
+        <div class="trust-strip" aria-label="Core service domains">
+          <ul class="trust-list">
+            <li class="trust-pill">Azure</li>
+            <li class="trust-pill">Windows</li>
+            <li class="trust-pill">Security</li>
+            <li class="trust-pill">Automation</li>
+            <li class="trust-pill">CI/CD</li>
+            <li class="trust-pill">DR</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt about-main reveal-block">
+      <div class="container">
+        <div class="about-box">
+        <div class="about-grid">
+          <div>
+            <h3 class="about-heading">Leadership &amp; Consulting Experience</h3>
+            <p class="about-years">2011-Present</p>
+            <ul class="list-tight-top">
+              <li>Security operations across hybrid Azure, Hyper-V, and on-prem environments.</li>
+              <li>Azure Migrate and ASR playbooks, test failovers, and documented cutovers.</li>
+              <li>Windows Server and AD remediation, Group Policy baselines, and patch orchestration.</li>
+              <li>GitHub-based CI/CD and infrastructure automation using Terraform, Ansible, and PowerShell.</li>
+              <li>Firewall hardening, VPN, and secure remote access.</li>
+              <li>Backups and DR modernization, EFI/BCD repair, and quarterly DR drills.</li>
+              <li>NIST CSF alignment, vulnerability remediation roadmaps, and executive reporting.</li>
+            </ul>
+          </div>
+          <div class="about-photo">
+            <div class="about-headshot" role="img" aria-label="Chad Lampton portrait"></div>
+            <div class="about-caption">Chad Lampton</div>
+          </div>
+        </div>
+        <h2 class="section-title-emphasis">Selected Engagements &amp; Outcomes</h2>
+        <div class="eng-grid">
+          <div class="eng-col">
+            <h3 class="eng-title">Azure Migration &amp; Automation</h3>
+            <ul>
+              <li>Replicated Hyper-V workloads to Azure with ASR.</li>
+              <li>Built Terraform-driven landing zones with GitHub workflow automation and repeatable deployment pipelines.</li>
+              <li>Right-sized VMs for performance and cost, then documented cutover.</li>
+              <li>Delivered test-failovers and rollback runbooks.</li>
+            </ul>
+          </div>
+          <div class="eng-col">
+            <h3 class="eng-title">Security, Governance &amp; Advisory</h3>
+            <ul>
+              <li>Mapped controls, closed gaps, and drove patch SLAs.</li>
+              <li>EDR rollout and dashboard configuration.</li>
+              <li>Executive dashboards, audit evidence collection, and advisory reporting.</li>
+            </ul>
+          </div>
+          <div class="eng-col">
+            <h3 class="eng-title">DR &amp; Backup Modernization</h3>
+            <ul>
+              <li>Backup policies, test restores, and VM recovery playbooks.</li>
+              <li>Fixed EFI/BCD issues and restored corrupted OS disks.</li>
+              <li>Quarterly DR drills with measurable RTO/RPO.</li>
+            </ul>
+          </div>
+        </div>
+        </div>
+        <div class="about-cta">
+          <a href="case-studies.html" class="btn btn-gap-right" data-track="about_view_case_studies">View Case Studies</a>
+          <a href="contact.html" class="btn btn-gap-right" data-track="about_contact">Contact</a>
+          <a href="SignUpHtml.html" class="btn" data-track="about_start_assessment">Start Assessment</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="cbc-logo.png" alt="CBC Consulting Solutions logo" />
+          <div><strong>CBC Consulting Solutions</strong><br />Mount Pleasant, WI - United States</div>
+        </div>
+        <div class="footer-right"></div>
+      </div>
+      <p class="footer-copy">&copy; <span id="year"></span> CBC Consulting Solutions. All rights reserved.<img src="trex.png" alt="" aria-hidden="true" class="footer-copy-mascot" loading="lazy" decoding="async" /></p>
+      <div class="legal-links">
+        <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms</a> | <a href="cookies.html">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const drawerToggle = document.getElementById('drawerToggle');
+    function openMenu(){ mobileMenu.classList.add('show'); mobileMenu.setAttribute('aria-hidden','false'); hamburger.setAttribute('aria-expanded','true'); }
+    function closeMenu(){ mobileMenu.classList.remove('show'); mobileMenu.setAttribute('aria-hidden','true'); hamburger.setAttribute('aria-expanded','false'); }
+    function toggleMenu(){ mobileMenu.classList.contains('show') ? closeMenu() : openMenu(); }
+    hamburger.addEventListener('click', toggleMenu);
+    if (drawerToggle) drawerToggle.addEventListener('click', toggleMenu);
+    [...mobileMenu.querySelectorAll('a')].forEach(a=>a.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.classList.contains('show')) return;
+      const clickedInsideMenu = mobileMenu.contains(e.target);
+      const clickedHamburger = hamburger.contains(e.target);
+      if (!clickedInsideMenu && !clickedHamburger) closeMenu();
+    });
+
+    function cbcTrack(eventName, props) {
+      const payload = { event: eventName, props: props || {}, ts: new Date().toISOString() };
+      try {
+        const existing = JSON.parse(sessionStorage.getItem('cbc_events') || '[]');
+        existing.push(payload);
+        sessionStorage.setItem('cbc_events', JSON.stringify(existing));
+      } catch (e) {}
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'cbc_event', event_name: eventName, ...payload.props });
+      if (typeof window.gtag === 'function') window.gtag('event', eventName, payload.props);
+      if (typeof window.plausible === 'function') window.plausible(eventName, { props: payload.props });
+      document.dispatchEvent(new CustomEvent('cbc:track', { detail: payload }));
+    }
+
+    document.querySelectorAll('[data-track]').forEach((el) => {
+      el.addEventListener('click', () => cbcTrack(el.getAttribute('data-track')));
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      const revealBlocks = document.querySelectorAll('.reveal-block');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('on');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealBlocks.forEach((block) => revealObserver.observe(block));
+    } else {
+      document.querySelectorAll('.reveal-block').forEach((block) => block.classList.add('on'));
+    }
+  </script>
+</body>
+</html>

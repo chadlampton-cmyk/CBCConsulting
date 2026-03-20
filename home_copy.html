@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CBC Consulting Solutions — Technology Services and Security</title>
+  <meta name="description" content="CBC Consulting Solutions provides Technology Services and Security: Azure &amp; Windows engineering, migrations, DR, compliance, and vCISO advisory." />
+  <meta property="og:title" content="CBC Consulting Solutions — Technology Services and Security" />
+  <meta property="og:description" content="Security-first IT services: Azure Migrate/ASR, Windows Server &amp; AD, firewalls, backups/DR, compliance, and vCISO." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="hero-lock.png" />
+  <meta name="theme-color" content="#ffd54d" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/cbc-logo.png?v=2" sizes="32x32">
+  <link rel="apple-touch-icon" href="/cbc-logo.png?v=2" sizes="180x180">
+  <link rel="shortcut icon" href="/cbc-logo.png?v=2">
+
+  <style>
+    :root{
+      --yellow:#ffd54d;        /* pill yellow */
+      --storm:#3a506b;         /* storm blue */
+      --storm-100:#e3e7ed;     /* light storm tint */
+      --yellow-100:#fff1bf;    /* light yellow tint */
+      --ink:#000;
+      --muted:#333;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+
+      /* Pill shadows & padding */
+      --pill-shadow: 0 6px 14px rgba(0,0,0,.18);
+      --pill-pad-y: 6px;
+      --pill-pad-x: 14px;
+
+      /* thinner section pills (hero badge, services labels, about/experience/contact pills) */
+      --section-pill-pad-y: 4px;
+      --section-pill-pad-x: 12px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration-color:var(--storm);text-underline-offset:3px}
+    .container{max-width:1120px;margin:0 auto;padding:0 20px}
+    .skip-link{
+      position:absolute;left:12px;top:-48px;background:#fff;color:#000;
+      padding:8px 12px;border-radius:8px;font-weight:700;z-index:100;
+    }
+    .skip-link:focus{top:12px}
+    a:focus-visible, button:focus-visible{
+      outline:3px solid var(--storm);
+      outline-offset:2px;
+    }
+
+    /* ===== HEADER ===== */
+    header.site{
+      position:sticky;top:0;z-index:50;
+      background:#111; color:#fff; border-bottom:1px solid #222;
+      padding-top: env(safe-area-inset-top);
+    }
+    .nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0;justify-self:start}
+    .brand img.logo{width:44px;height:44px;border-radius:50%;display:block}
+    .brand-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .brand h1{font-size:18px;line-height:1;margin:0;font-weight:800;color:#fff;white-space:nowrap}
+    .brand small{display:block;font-weight:600;color:#d1d1d1;margin:0;white-space:nowrap;font-style: italic}
+    .brand .leaves{height:32px;width:auto;margin-left:10px;display:block;filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));}
+    .nav-center{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;justify-self:end;}
+
+    /* ===== PILLS ===== */
+    .btn{
+      display:inline-block;
+      padding:var(--pill-pad-y) var(--pill-pad-x);
+      border-radius:999px;border:none;font-weight:800;text-decoration:none;
+      background:var(--yellow); color:#000;
+      box-shadow: var(--pill-shadow);
+      transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s cubic-bezier(.2,.8,.2,1);
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 0 18px 6px rgba(255,213,77,.55), var(--pill-shadow); }
+    header.site a{color:#fff}
+    .nav .btn{color:#000}
+
+    /* ===== HERO ===== */
+    .hero{position:relative; overflow:hidden;}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .9fr;gap:32px;padding:48px 0}
+    @media (max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:var(--section-pill-pad-y) var(--section-pill-pad-x);
+      border-radius:999px;border:none;font-weight:800;
+      background:var(--yellow);box-shadow:var(--pill-shadow)
+    }
+    .title{font-size:40px;line-height:1.1;margin:14px 0 10px}
+    .subtitle{font-size:18px;color:var(--muted);max-width:70ch}
+    .hero::before{
+      content:"";position:absolute; inset:0;background: url('racine.png') center/cover no-repeat;
+      opacity:0.18;mix-blend-mode:multiply;filter: saturate(.9) contrast(1.05);z-index:0;
+      -webkit-mask-image: radial-gradient(120% 100% at 35% 45%, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0) 95%);
+              mask-image: radial-gradient(120% 100% at 35% 45%, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0) 95%);
+    }
+    .hero > *{ position:relative; z-index:1; }
+    .hero-card{background:none;border:none;box-shadow:none}
+    .hero-image{
+      width:105%; max-width:640px; aspect-ratio:16/10;
+      border-radius:14px; border:3px solid var(--storm);
+      background:#fff url('hero-lock.png') center/cover no-repeat;
+      margin:auto;
+    }
+
+    /* ===== SECTIONS ===== */
+    section{padding:64px 0}
+    section.alt{background:var(--storm-100)}
+    section.alt2{background:var(--yellow-100)}
+    h2{font-size:28px;margin:0 0 18px}
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:960px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+
+    /* ===== SERVICES — layout & reveal ===== */
+    #services .services-intro{
+      text-align:center;max-width:900px;margin:0 auto 28px;color:var(--muted);font-size:18px;
+    }
+    #servicesReveal{opacity:0;transform:translateY(12px);transition:opacity .45s ease, transform .45s ease;}
+    #servicesReveal.on{opacity:1;transform:none;}
+
+    #services .services-hero{display:flex;justify-content:center;align-items:center;margin-bottom:18px;}
+    #services .services-hero img{width:100%; max-width:560px; height:auto; display:block; filter: drop-shadow(0 12px 32px rgba(0,0,0,.12));}
+
+    #services #svcCards{display:grid; gap:18px; grid-template-columns:repeat(3,minmax(0,1fr));}
+    #services #svcCards .block{background:transparent;border:none;box-shadow:none;padding:4px 0;opacity:0; transform:translateY(12px);}
+    #services #svcCards .block.show{opacity:1;transform:none;transition:opacity .6s ease, transform .6s ease}
+    #services #svcCards .label{display:inline-block;background:var(--yellow);border-radius:999px;padding:var(--section-pill-pad-y) var(--section-pill-pad-x);font-weight:800;margin-bottom:6px;box-shadow:var(--pill-shadow)}
+    #services #svcCards h3{margin:2px 0 6px;font-size:18px}
+    #services #svcCards ul{margin:8px 0 0 18px}
+    #services #svcCards li{margin:.25em 0}
+
+    @media (max-width:980px){
+      #servicesReveal,
+      #aboutReveal,
+      #experienceReveal{opacity:1 !important;transform:none !important;}
+      #services #svcCards{grid-template-columns:1fr;position:static;min-height:auto;gap:16px;}
+      #services #svcCards .block{position:static;opacity:1;transform:none;padding:0;}
+      section#services{ padding-bottom:40px; }
+    }
+
+    /* ===== ABOUT / EXPERIENCE / CONTACT ===== */
+    #about h2{text-align:center}
+    #about .about-intro{max-width:980px;margin:6px auto 18px;text-align:center}
+    .about-left p{margin-top:0}
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:12px;}
+    @media (max-width:960px){ .about-grid{grid-template-columns:1fr;gap:18px} }
+    .about-photo{display:flex;flex-direction:column;align-items:center;gap:8px}
+    .about-headshot{
+      width:100%; max-width:250px; aspect-ratio:1/1;
+      background:url('HEADSHOT.JPG') center/cover no-repeat; border:none; border-radius:14px; position:relative;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 90%);
+              mask-image: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 90%);
+      filter: drop-shadow(0 10px 24px rgba(0,0,0,.2));
+    }
+    .about-headshot::after{content:"";position:absolute; inset:0;background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0) 55%, rgba(255,255,255,.85) 92%);mix-blend-mode:lighten;pointer-events:none;}
+    .about-caption{font-weight:700;color:var(--muted);}
+    .about-list{margin-top:12px}
+    .about-pill{display:inline-block;background:var(--yellow);padding:var(--section-pill-pad-y) var(--section-pill-pad-x);border-radius:999px;font-weight:800;box-shadow:var(--pill-shadow);margin-right:10px}
+    .about-years{font-weight:800}
+
+    #aboutReveal{opacity:0;transform:translateY(12px);transition:opacity .45s ease, transform .45s ease;}
+    #aboutReveal.on{opacity:1;transform:none;}
+    #experienceReveal{opacity:0;transform:translateY(12px);transition:opacity .45s ease, transform .45s ease;}
+    #experienceReveal.on{opacity:1;transform:none;}
+
+    #experience h2{margin-bottom:18px}
+    .eng-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    @media (max-width:980px){.eng-grid{grid-template-columns:1fr}}
+    .eng-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+    .eng-pill{display:inline-block;background:var(--yellow);padding:var(--section-pill-pad-y) var(--section-pill-pad-x);border-radius:999px;font-weight:800;box-shadow:var(--pill-shadow)}
+    .eng-col ul{margin:0 0 0 18px}
+
+    /* ===== CONTACT ===== */
+    #contact{background:var(--yellow);}
+    #contact .contact-grid{display:grid;grid-template-columns: 1fr 320px;align-items:center;gap:24px;}
+    #contact .contact-grid img{max-width:90%; height:auto; object-fit:contain;}
+    .contact-label{display:inline-block;background:var(--storm);color:#fff;padding:var(--section-pill-pad-y) var(--section-pill-pad-x);border-radius:999px;font-weight:800;box-shadow:none}
+    .contact-row{margin:12px 0 18px 0}
+
+    /* --- CBC logo with aura --- */
+    .logo-aura { position: relative; display: inline-block; }
+    .logo-aura::before{content:""; position:absolute; inset:-14px; border-radius:50%;background: radial-gradient(circle, rgba(255,255,255,.85), rgba(255,255,255,0) 60%); filter: blur(10px); z-index:0;}
+    .pop-logo{ position:relative; z-index:1; filter: drop-shadow(0 10px 24px rgba(0,0,0,.22)) drop-shadow(0 2px 6px rgba(0,0,0,.25)); transform: translateZ(0); }
+
+    /* --- Contact-us CTA style (with left nudge for centering) --- */
+    .contact-cta{
+      display:inline-block;
+      padding:var(--pill-pad-y) var(--pill-pad-x);
+      background:var(--storm);
+      color:#fff; border-radius:999px; font-weight:800; text-decoration:none;
+      box-shadow:var(--pill-shadow);
+      transition:transform .18s ease, box-shadow .18s ease;
+      transform: translateX(-14px); /* increased left nudge */
+    }
+    .contact-cta:hover{
+      transform:translateX(-14px) translateY(-2px);
+      box-shadow:0 0 18px rgba(58,80,107,.65), var(--pill-shadow);
+    }
+
+    /* --- NEW: Sign Up button (storm blue, flat with hover glow) --- */
+    .signup-btn{
+      display:inline-block;
+      padding:var(--section-pill-pad-y) var(--section-pill-pad-x);
+      background:var(--storm);
+      color:#fff;
+      border-radius:999px;
+      font-weight:800;
+      text-decoration:none;
+      /* keep the button flat like the contact section labels */
+      box-shadow:none;
+      transition:transform .18s ease, box-shadow .18s ease;
+      /* apply a slight left nudge so it visually centers above the circular logo */
+      transform:translateX(-14px);
+    }
+    .signup-btn:hover{
+      /* maintain the horizontal offset and add a small upward lift */
+      transform:translateX(-14px) translateY(-2px);
+      /* add a soft blue glow on hover */
+      box-shadow:0 0 18px rgba(58,80,107,.65), var(--pill-shadow);
+    }
+
+    @media (min-width:901px){ #contact img.pop-logo{ width:260px !important; } }
+    @media (max-width:900px){
+      #contact .contact-grid{ grid-template-columns:1fr; }
+      #contact .contact-grid > div:first-child{ order:1; }
+      #contact .contact-grid > div:last-child{ order:2; justify-content:center !important; margin-top:16px; }
+      #contact img.pop-logo{ width:280px !important; max-width:80vw; height:auto; }
+    }
+
+    /* ===== FOOTER ===== */
+    footer{background:#111;color:#fff}
+    footer a{color:#fff}
+    .footer-wrap{padding:28px 0}
+    .footer-brand{display:flex;align-items:center;gap:10px}
+    .footer-brand img{width:32px;height:32px}
+    .legal-links{
+      margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);
+      text-align:center;font-size:13px;color:#d7d7d7;
+    }
+    .legal-links a{color:#ffd54d;text-decoration:none;font-weight:700}
+    .legal-links a:hover{text-decoration:underline}
+
+   /* Crisp, vector back-to-top button (no bitmap scaling) */
+.backtotop{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:34px; height:34px; border-radius:50%;
+  background:var(--yellow);
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  line-height:0;
+}
+.backtotop::before{
+  content:"";
+  width:100%; height:100%;
+  background:#111; /* arrow color */
+  /* mask an SVG arrow so it stays razor-sharp on any screen */
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path fill='%23000' d='M22 36V18h-8l10-10 10 10h-8v18z'/></svg>") center / contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path fill='%23000' d='M22 36V18h-8l10-10 10 10h-8v18z'/></svg>") center / contain no-repeat;
+}
+.backtotop:hover{
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 10px rgba(255,213,77,.9), 0 0 20px rgba(255,213,77,.55);
+}
+
+    /* === MOBILE NAV / COOKIE / FOOTER tweaks === */
+    .hamburger{display:none;width:40px;height:40px;border:none;border-radius:10px;background:#222;color:#fff;cursor:pointer;}
+    .hamburger span{display:block;width:22px;height:2px;background:#fff;margin:5px auto;border-radius:2px}
+    .mobile-menu{
+      position:fixed; top:0; right:-280px; width:260px; height:100vh; background:#111; color:#fff;
+      box-shadow:-10px 0 30px rgba(0,0,0,.25); padding:24px; display:flex; flex-direction:column; gap:12px;
+      transition:right .25s ease; z-index:60;
+    }
+    .mobile-menu.show{ right:0; }
+    .mobile-menu a{ background:var(--yellow); color:#000; padding:var(--pill-pad-y) var(--pill-pad-x); border-radius:999px; font-weight:800; text-decoration:none; }
+
+    .mobile-menu .hamburger{display:block; align-self:flex-end; margin-bottom:12px; background:#222;}
+
+    .cookie-banner{position:fixed; right:20px; bottom:20px; background:var(--yellow); color:#000;border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.25); width: min(360px, calc(100% - 32px)); padding:16px 16px 12px; z-index:70; display:none;}
+    .cookie-banner.show{ display:block; }
+    .cookie-banner h4{ margin:0 0 8px; font-size:20px; }
+    .cookie-banner p{ margin:0 0 12px; font-size:14px; }
+    .cookie-actions{ display:flex; }
+    .cookie-accept{ background:#111; color:#fff; border:none; border-radius:8px; padding:12px 18px; font-weight:800; letter-spacing:.08em; width:100%; cursor:pointer; }
+    .divider{background:var(--storm); height:40px; width:100%;}
+
+    @media (max-width:900px){
+      html, body { overflow-x: hidden; }
+      .container { padding: 0 16px; }
+      .nav { grid-template-columns: auto 1fr auto; }
+      .nav-center { display:none; }
+      .hamburger{ display:block; justify-self:end; }
+      .brand img.logo { width: 36px; height: 36px; }
+      .brand .leaves{height:28px}
+      .brand h1 { font-size: 16px; }
+      .brand small { font-size: 12px; }
+      .btn { padding: var(--pill-pad-y) var(--pill-pad-x); font-size: 14px; box-shadow:var(--pill-shadow); }
+      .hero .wrap { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
+      .hero-image { width: 100%; }
+      section { padding: 40px 0; }
+      h2 { font-size: 24px; }
+    }
+
+    @media (max-width:768px){
+      footer .footer-wrap { display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:20px; padding-bottom:20px; }
+      footer .footer-wrap .grid { display:flex; flex-direction:column; align-items:center; width:100%; gap:8px; }
+      footer .footer-wrap .grid.cols-2 > div { text-align:center !important; margin-bottom:4px; }
+      footer .footer-wrap .grid.cols-2 > div:last-child { order:-1; margin-top:16px; margin-bottom:20px; }
+      footer .footer-wrap .btn { margin-top:0; }
+      .footer-brand { flex-direction:column; align-items:center; gap:4px; }
+      .footer-brand div { text-align:center; line-height:1.4; }
+      footer p { font-size: 12px !important; margin-top: 6px !important; margin-bottom: 0 !important; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- HEADER -->
+  <header class="site">
+    <div class="container nav">
+      <div class="brand">
+        <a href="#top" aria-label="Back to top">
+          <img src="cbc-logo.png" alt="CBC Consulting Solutions logo" class="logo" />
+        </a>
+        <div class="brand-text">
+          <h1>CBC Consulting Solutions</h1>
+          <small>Technology Services and Security</small>
+        </div>
+        <img src="leaves.png" alt="" class="leaves" aria-hidden="true">
+      </div>
+
+      <!-- desktop nav -->
+      <nav class="nav-center" aria-label="Primary">
+        <a href="#services" class="btn">Services</a>
+        <a href="#about" class="btn">About</a>
+        <a href="#contact" class="btn">Contact</a>
+      </nav>
+
+      <!-- mobile hamburger -->
+      <button class="hamburger" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile slide-out menu -->
+  <aside id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <!-- in-menu hamburger to close -->
+    <button id="drawerToggle" class="hamburger" type="button" aria-label="Close menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </aside>
+
+  <!-- STORM-BLUE DIVIDER UNDER HEADER -->
+  <div class="divider" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero alt2">
+    <div class="container wrap">
+      <div>
+        <span class="badge">Available for consulting</span>
+        <h2 class="title">Security-first consulting for Azure, Windows, and modern SMB infrastructure.</h2>
+        <p class="subtitle">
+          We’re <strong>CBC Consulting Solutions</strong>—a practical, security-minded partner that helps you stabilize,
+          secure, and modernize your environment without disrupting your business. From cloud migrations and
+          Windows/AD remediation to disaster recovery testing and compliance, we deliver clear plans, clean
+          handoffs, and results you can measure.
+        </p>
+      </div>
+      <aside>
+        <div class="hero-card">
+          <div class="hero-image" aria-hidden="true"></div>
+        </div>
+      </aside>
+    </div>
+    </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="alt">
+    <div class="container">
+      <div id="servicesReveal">
+        <h2 style="text-align:center">Services</h2>
+        <p class="services-intro">
+          Practical, security-first engineering for modern SMBs—delivered by a partner who documents, tests, and hands off the work cleanly.
+          From cloud moves to AD remediation and DR drills, we focus on outcomes you can measure.
+        </p>
+
+        <div class="services-hero">
+          <img src="services.png" alt="Secure cloud infrastructure illustration" loading="lazy" decoding="async">
+        </div>
+
+        <div id="svcCards">
+          <div class="block">
+            <span class="label">Security</span>
+            <h3>Security Program &amp; Compliance</h3>
+            <ul class="clean">
+              <li>NIST CSF alignment &amp; policy development</li>
+              <li>Risk assessments (Endpoint Protection)</li>
+              <li>Vulnerability remediation roadmaps</li>
+              <li>Endpoint protection rollout &amp; hardening</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <span class="label">Azure</span>
+            <h3>Azure Migrate, ASR &amp; Hybrid</h3>
+            <ul class="clean">
+              <li>Discovery, right-sizing, cost awareness</li>
+              <li>Hyper-V → Azure replication &amp; failover</li>
+              <li>Site Recovery runbooks &amp; test failovers</li>
+              <li>On-Prem → Azure co-location networking</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <span class="label">Windows</span>
+            <h3>Windows Server &amp; AD Engineering</h3>
+            <ul class="clean">
+              <li>AD DS, DNS/DHCP, Group Policy baselines</li>
+              <li>Patch orchestration (PSWindowsUpdate)</li>
+              <li>Certificate &amp; VPN portal management</li>
+              <li>Builds, upgrades, recovery &amp; BCD/EFI fixes</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <span class="label">Ops</span>
+            <h3>Monitoring, Backup &amp; Recovery</h3>
+            <ul class="clean">
+              <li>Backup: policies, tests, restores</li>
+              <li>RPO/RTO planning &amp; test plans</li>
+              <li>Runbooks, KBs, and documentation</li>
+              <li>DR drills and incident simulations</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <span class="label">Network</span>
+            <h3>Network &amp; Firewall</h3>
+            <ul class="clean">
+              <li>Firewall configuration &amp; logging</li>
+              <li>ICMP &amp; UDP analysis, geolocation policies</li>
+              <li>VPNs, VLANs, and secure remote access</li>
+              <li>Performance &amp; packet capture workflows</li>
+            </ul>
+          </div>
+
+          <div class="block">
+            <span class="label">Advisory</span>
+            <h3>vCISO &amp; Advisory</h3>
+            <ul class="clean">
+              <li>Board-level reporting &amp; roadmaps</li>
+              <li>Budgeting &amp; vendor rationalization</li>
+              <li>User training &amp; playbooks</li>
+              <li>Audit readiness &amp; evidence collection</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt2">
+    <div class="container">
+      <div id="aboutReveal">
+        <h2>About CBC Consulting Solutions</h2>
+        <p class="about-intro">
+          We combine deep Windows/Azure engineering with day-to-day operational discipline—so your team gets fewer surprises and more stability.
+          Our deliverables are runbooks and results: secure baselines, migration playbooks, disaster-recovery tests that actually run, and documentation your staff can follow the first time.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-left">
+            <div class="about-list">
+              <span class="about-pill">Leadership &amp; Consulting Experience</span>
+              <span class="about-years">2011–Present</span>
+              <ul class="clean" style="margin-top:8px">
+                <li>Security operations across hybrid Azure/Hyper-V/on-prem environments</li>
+                <li>Azure Migrate &amp; ASR playbooks, test-failovers, and documented cutovers</li>
+                <li>Windows Server &amp; AD remediation, Group Policy baselines, patch orchestration</li>
+                <li>Firewall hardening, VPN &amp; secure remote access</li>
+                <li>Backups &amp; DR modernization, EFI/BCD repair, quarterly DR drills</li>
+                <li>NIST CSF alignment, vulnerability remediation roadmaps, executive reporting</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="about-photo">
+            <div class="about-headshot" role="img" aria-label="Chad Lampton portrait"></div>
+            <div class="about-caption">Chad Lampton</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="alt">
+    <div class="container">
+      <div id="experienceReveal">
+        <h2>Selected Engagements &amp; Outcomes</h2>
+
+        <div class="eng-grid">
+          <div class="eng-col">
+            <div class="eng-head"><span class="eng-pill">Azure Migrate &amp; Right-Sizing</span></div>
+            <ul class="clean">
+              <li>Replicated Hyper-V workloads to Azure with ASR.</li>
+              <li>Right-sized VMs for performance &amp; cost; documented cutover.</li>
+              <li>Delivered test-failovers and rollback runbooks.</li>
+            </ul>
+          </div>
+
+          <div class="eng-col">
+            <div class="eng-head"><span class="eng-pill">NIST-Aligned Security Program</span></div>
+            <ul class="clean">
+              <li>Mapped controls, closed gaps, and drove patch SLAs.</li>
+              <li>EDR rollout and dashboard configuration.</li>
+              <li>Executive dashboards &amp; audit evidence collection.</li>
+            </ul>
+          </div>
+
+          <div class="eng-col">
+            <div class="eng-head"><span class="eng-pill">DR &amp; Backup Modernization</span></div>
+            <ul class="clean">
+              <li>Backup policies, test restores, and VM recovery playbooks.</li>
+              <li>Fixed EFI/BCD issues and restored corrupted OS disks.</li>
+              <li>Quarterly DR drills with measurable RTO/RPO.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-row">
+            <span class="contact-label">Direct</span>
+            <div style="margin-left:4px;margin-top:6px">
+              <a href="tel:+12629775474">(262) 977-5474</a><br>
+              <a href="mailto:Services@cbcconsultingsolutions.com">Services@cbcconsultingsolutions.com</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Service Area</span>
+            <div style="margin-left:4px;margin-top:6px">
+              Based in Mount Pleasant, Wisconsin; working remotely across the U.S.
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Availability</span>
+            <div style="margin-left:4px;margin-top:6px">
+              Project-based or ongoing retainer. Emergency response available.
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Service Hours</span>
+            <div style="margin-left:4px;margin-top:6px">
+              Mon–Fri 9:00 AM – 5:00 PM CST<br>
+              Closed on weekends.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Sign Up button above CBC logo -->
+        <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;">
+          <a href="SignUphtml.html" class="signup-btn">Sign up</a>
+          <span class="logo-aura"><img src="cbc-logo3.png" alt="CBC Consulting Solutions Logo" class="pop-logo" style="width:240px;height:auto;" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- STORM-BLUE DIVIDER ABOVE FOOTER -->
+  <div class="divider" aria-hidden="true"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-wrap">
+      <div class="grid cols-2">
+        <div class="footer-brand">
+          <img src="cbc-logo.png" alt="CBC Consulting Solutions logo">
+          <div>
+            <strong>CBC Consulting Solutions</strong><br>
+            Mount Pleasant, WI • United States
+          </div>
+        </div>
+        <div style="text-align:right">
+         <a href="#top" class="backtotop" aria-label="Back to top"></a>
+        </div>
+      </div>
+      <p style="margin-top:14px; color:#ddd; text-align:center; font-size:14px;">
+        © <span id="year"></span> CBC Consulting Solutions. All rights reserved.
+        <img src="trex.png" alt="" aria-hidden="true" style="width:28px; height:auto; vertical-align:middle; margin-left:6px;" loading="lazy" decoding="async">
+      </p>
+      <div class="legal-links">
+        <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms</a> | <a href="cookies.html">Cookie Policy</a>
+      </div>
+    </div>
+    <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+  </footer>
+
+  <!-- Cookie Banner -->
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+    <h4>This website uses cookies.</h4>
+    <p>We use cookies to analyze website traffic and optimize your website experience. By accepting our use of cookies, your data will be aggregated with all other user data.</p>
+    <div class="cookie-actions">
+      <button id="cookieAccept" type="button" class="cookie-accept">ACCEPT</button>
+    </div>
+  </div>
+
+  <!-- Minimal JS: menu + cookie + one-time reveals -->
+  <script>
+  const hamburger = document.querySelector('.hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function openMenu(){ mobileMenu.classList.add('show'); mobileMenu.setAttribute('aria-hidden','false'); hamburger.setAttribute('aria-expanded','true'); }
+  function closeMenu(){ mobileMenu.classList.remove('show'); mobileMenu.setAttribute('aria-hidden','true'); hamburger.setAttribute('aria-expanded','false'); }
+  function toggleMenu(){ mobileMenu.classList.contains('show') ? closeMenu() : openMenu(); }
+  hamburger.addEventListener('click', toggleMenu);
+
+  const drawerToggle = document.getElementById('drawerToggle');
+  if (drawerToggle) drawerToggle.addEventListener('click', toggleMenu);
+  [...mobileMenu.querySelectorAll('a')].forEach(a=>a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  document.addEventListener('click', (e) => {
+    if (!mobileMenu.classList.contains('show')) return;
+    const clickedInsideMenu = mobileMenu.contains(e.target);
+    const clickedHamburger = hamburger.contains(e.target);
+    if (!clickedInsideMenu && !clickedHamburger) closeMenu();
+  });
+
+  const banner = document.getElementById('cookieBanner');
+  const accept = document.getElementById('cookieAccept');
+  const CONSENT_KEY = 'cbc_cookie_consent';
+  function hasConsent(){
+    try { return localStorage.getItem(CONSENT_KEY); } catch { return null; }
+  }
+  function setConsent(value){
+    try { localStorage.setItem(CONSENT_KEY, value); } catch {}
+  }
+  function showBannerOnScrollOnce(){
+    if(hasConsent()) return;
+    const onScroll = () => { banner.classList.add('show'); window.removeEventListener('scroll', onScroll); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  accept.addEventListener('click', () => { setConsent('true'); banner.classList.remove('show'); });
+  if(!hasConsent()){ showBannerOnScrollOnce(); }
+
+  const isMobile = window.matchMedia('(max-width: 980px)').matches;
+
+  if (!isMobile) {
+    const svcReveal = document.getElementById('servicesReveal');
+    const cards = [...document.querySelectorAll('#svcCards .block')];
+
+    const servicesObserver = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          svcReveal.classList.add('on');
+          cards.forEach((b,i)=>setTimeout(()=>b.classList.add('show'), i*160));
+          obs.disconnect();
+        }
+      });
+    }, {threshold: 0.2});
+    servicesObserver.observe(document.getElementById('services'));
+
+    const aboutReveal = document.getElementById('aboutReveal');
+    const aboutObserver = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          aboutReveal.classList.add('on');
+          obs.disconnect();
+        }
+      });
+    }, {threshold: 0.2});
+    aboutObserver.observe(document.getElementById('about'));
+
+    const expReveal = document.getElementById('experienceReveal');
+    const expObserver = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          expReveal.classList.add('on');
+          obs.disconnect();
+        }
+      });
+    }, {threshold: 0.2});
+    expObserver.observe(document.getElementById('experience'));
+  }
+  </script>
+</body>
+</html>
